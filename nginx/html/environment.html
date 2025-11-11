@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>구현환경</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h2>구현환경</h2>
+  
+  <div id="environment-content">
+    <!-- API 데이터가 여기에 표시됩니다 -->
+  </div>
+
+  <p><a href="/">← 홈</a></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      fetch('/api/environment')
+        .then(response => response.json())
+        .then(data => {
+          const contentDiv = document.getElementById('environment-content');
+          
+          const language = document.createElement('p');
+          language.textContent = `언어: ${data.language}`;
+
+          const framework = document.createElement('p');
+          framework.textContent = `프레임워크: ${data.framework}`;
+
+          const deployment = document.createElement('p');
+          deployment.textContent = `배포: ${data.deployment}`;
+
+          const versionControl = document.createElement('p');
+          versionControl.textContent = `버전 관리: ${data.version_control}`;
+
+          contentDiv.appendChild(language);
+          contentDiv.appendChild(framework);
+          contentDiv.appendChild(deployment);
+          contentDiv.appendChild(versionControl);
+        })
+        .catch(error => {
+          console.error('Error fetching API:', error);
+          const contentDiv = document.getElementById('environment-content');
+          contentDiv.textContent = '데이터를 불러오는 데 실패했습니다.';
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>작품주제</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h2>작품주제</h2>
+  
+  <div id="subject-content">
+    <!-- API 데이터가 여기에 표시됩니다 -->
+  </div>
+
+  <p><a href="/">← 홈</a></p>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      fetch('/api/subject')
+        .then(response => response.json())
+        .then(data => {
+          const contentDiv = document.getElementById('subject-content');
+          
+          // 제목, 요약, 목표를 표시할 h3, p 태그 생성
+          const title = document.createElement('h3');
+          title.textContent = data.title;
+
+          const summary = document.createElement('p');
+          summary.textContent = `요약: ${data.summary}`;
+          
+          const goal = document.createElement('p');
+          goal.textContent = `목표: ${data.goal}`;
+
+          // 생성된 태그들을 contentDiv에 추가
+          contentDiv.appendChild(title);
+          contentDiv.appendChild(summary);
+          contentDiv.appendChild(goal);
+        })
+        .catch(error => {
+          console.error('Error fetching API:', error);
+          const contentDiv = document.getElementById('subject-content');
+          contentDiv.textContent = '데이터를 불러오는 데 실패했습니다.';
+        });
+    });
+  </script>
+</body>
+</html>
